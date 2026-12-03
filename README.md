@@ -1,13 +1,11 @@
-# Hangen Lawn & Landscape
+# Hangen Lawn & Landscape — website
 
-Website for Hangen Lawn & Landscape LLC, Columbus, Ohio.
+Public website for Hangen Lawn & Landscape LLC, Columbus, Ohio.
+Live at https://hangenlandscape.com (GitHub Pages, custom domain via CNAME).
 
-Service area: Clintonville and Beechwold, plus Worthington, Upper Arlington,
-Bexley, and Italian Village. Services: mowing, beds/mulch/edging, hedge
-trimming, seasonal cleanup and snow, fence-line clearing, commercial and
-rental mowing, gutter cleaning, and hauling.
-
-The site is a single self-contained `index.html` (images and icons inlined),
-ready to host anywhere, including GitHub Pages.
+Multi-page static site: home, six service pages (lawn care, mulch & beds,
+spring cleanup, fall cleanup, snow removal, seasonal care), service-area
+pages for Clintonville, Beechwold, Worthington, Upper Arlington, Bexley,
+and Italian Village, a photo gallery of real work, and a quote-request page.
 
 Contact: (614) 404-0308 · hangenlandscape@gmail.com
