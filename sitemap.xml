@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Single-page site: Services, About, Service Area, Contact/Quote, Privacy and FAQ
+       are in-page anchor sections of the homepage (e.g. /#services), not separate URLs,
+       so the homepage is the only crawlable URL. -->
+  <url>
+    <loc>https://hangenlandscape.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
