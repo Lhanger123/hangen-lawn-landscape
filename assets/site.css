@@ -187,3 +187,6 @@ img{height:auto}
 @media(max-width:820px){.crewgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.lb,.lb img{animation:none}.tile>button img{transition:none}.hero-slide.on img{animation:none}.hero-slide picture{transform:none}.phband img{transform:none}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media(max-width:820px){header.site .nav{padding-left:16px;padding-right:16px}}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 14px;z-index:99}.skip:focus{left:12px}
