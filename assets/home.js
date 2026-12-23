@@ -8,7 +8,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
 
 // service list: photo follows the pointer
 var fl=$('.float'),imgs=fl?[].slice.call(fl.children):[];
-$$('.svc li a:not([href*="#"])').forEach(function(a,i){ // jobs without a photo have a # link
+$$('.svc a[data-pic]').forEach(function(a){var i=+a.dataset.pic;
   a.addEventListener('pointerenter',function(){var m=imgs[i];if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src}imgs.forEach(function(x,j){x.classList.toggle('on',j===i)});fl.classList.add('on')});
   a.addEventListener('pointerleave',function(){fl.classList.remove('on')});
   a.addEventListener('pointermove',function(e){fl.style.transform='translate('+Math.min(e.clientX+28,innerWidth-320)+'px,'+Math.min(Math.max(e.clientY-112,80),innerHeight-240)+'px)'});
@@ -29,7 +29,7 @@ tabs.forEach(function(b,s){var a=S.indexOf(s),z=S.lastIndexOf(s)+1;b.a=at[a];b.z
   b.addEventListener('click',function(){scrollTo({top:year.offsetTop+(year.offsetHeight-innerHeight)*(b.a+(b.z-b.a)*(a?.3:0)),behavior:'smooth'})})});
 var words=$$('.say p').map(function(p){p.innerHTML=p.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');return {p:p,w:[].slice.call(p.children)}});
 function c(x){return x<0?0:x>1?1:x}function e(x){return 1-Math.pow(1-x,3)}
-var cur=-1,want=-1,pos=0;
+var cur=-1,want=-1,pos=0,vel=0,then=0;
 function draw(p){
   var on=0;for(var i=0;i<W.length;i++){
     var t=(p-at[i])/(at[i+1]-at[i]),B=beats[i],a=i?c((t+.02)/.16):1,z=i===3?0:c((t-.84)/.14),o=a*(1-z);
@@ -42,11 +42,16 @@ var seen=false;function paint(now){if(!seen)return;lawn.draw(pos,now);requestAni
 new IntersectionObserver(function(n){var v=n[n.length-1].isIntersecting;if(v&&!seen){seen=true;requestAnimationFrame(paint)}else seen=v}).observe(year);
 function target(){return c((scrollY-year.offsetTop)/(year.offsetHeight-innerHeight))}
 var run=false;
-function tick(){
-  want=target();if(cur<0||Math.abs(want-cur)>.25)cur=want;cur+=(want-cur)*.2;if(Math.abs(want-cur)<.0002)cur=want;
+// Eases the seasons toward the scroll position: same feel at any refresh rate, and never faster than a season in about a second.
+function ease(dt){
+  var T=.22,top=.27,o=2/T,x=o*dt,e=1/(1+x+.48*x*x+.235*x*x*x),d=Math.max(-top*T,Math.min(top*T,cur-want)),m=(vel+o*d)*dt,n=cur-d+(d+m)*e;
+  vel=(vel-o*m)*e;if((want>cur)===(n>want)){n=want;vel=0}cur=n}
+function tick(now){
+  var y=scrollY-year.offsetTop,dt=then?Math.min((now-then)/1000,.05):.016;then=now;want=target();
+  if(cur<0||y<-innerHeight||y>year.offsetHeight){cur=want;vel=0}else ease(dt);if(Math.abs(want-cur)<.0002){cur=want;vel=0}
   draw(cur);if(scrollY<innerHeight)hero.style.setProperty('--h',scrollY/innerHeight);
   words.forEach(function(g){var r=g.p.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;var q=(innerHeight*.86-r.top)/(r.height+innerHeight*.3),n=g.w.length;g.w.forEach(function(w,i){w.style.setProperty('--o',(.16+.84*c(q*n*1.1-i)).toFixed(2))})});
-  onHead();run=cur!==want;if(run)requestAnimationFrame(tick)}
+  onHead();run=cur!==want;if(run)requestAnimationFrame(tick);else then=0}
 function go(){if(!run){run=true;requestAnimationFrame(tick)}}
 addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go();
 })();

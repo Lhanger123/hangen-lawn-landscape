@@ -107,6 +107,26 @@ var bird=P(`in vec2 a;in vec4 q;uniform float uFl;out float sh;void main(){float
  float ch=ax<.09?mix(.52,.27,ax/.09):.27*(1.-ax*ax*.55)+.05*sin(ax*9.);float b=a.y*ch-(ax>.5?(ax-.5)*.22:0.);
  vec2 p=vec2(x*.92+b*.75,f*(ax-.25*ax*ax)+b*.34);sh=a.y;gl_Position=vec4(q.x+p.x*q.z/uA,q.y+p.y*q.z,-.2,1);}`,
 `in float sh;${OUT}uniform float uFl,uAl;void main(){o=vec4(mix(vec3(.13,.12,.14),uHor*.5,.25),uAl);}`);
+var duck=P(`in vec2 a;out vec2 k;uniform vec4 uP;uniform vec4 uU;void main(){k=vec2(a.x*1.9,a.y*2.-.95);gl_Position=vec4(uP.x+k.x*uP.z*uU.x/uA,uP.y+k.y*uP.z,-.2,1);}`,
+`in vec2 k;${OUT}uniform vec4 uP;uniform vec4 uU;
+float el(vec2 p,vec2 r){return (length(p/r)-1.)*min(r.x,r.y);}
+float cp(vec2 p,vec2 a,vec2 b,float r){p-=a;b-=a;return length(p-b*clamp(dot(p,b)/dot(b,b),0.,1.))-r;}
+vec4 dk(vec2 p){float hen=uU.y,w=max(fwidth(k.x),.004)*1.2;
+ float body=min(el(p-vec2(-.02,.15),vec2(.66,.27)),cp(p,vec2(-.45,.24),vec2(-.8,.4),.055)),neck=cp(p,vec2(.42,.22),vec2(.52,.6),.115),head=el(p-vec2(.56,.68),vec2(.175,.15)),bill=el(p-vec2(.79,.645),vec2(.13,.042));
+ float mt=ns(p*vec2(16.,30.));
+ vec3 c=mix(vec3(.74,.73,.7)*(.9+.16*mt),vec3(.34,.18,.1),smoothstep(.22,.36,p.x));c=mix(c,vec3(.06,.06,.07),smoothstep(-.46,-.54,p.x));c=mix(c,vec3(.9),smoothstep(-.62,-.68,p.x));
+ c=mix(c,vec3(.4,.34,.29)*(.8+.4*mt),smoothstep(w,-w,el(p-vec2(-.14,.27),vec2(.42,.13))));
+ vec3 hc=mix(vec3(.02,.2,.13),vec3(.1,.46,.26),smoothstep(.55,.8,p.y));hc=mix(hc,vec3(.95),smoothstep(.02,.0,abs(p.y-.44)-.018));hc=mix(hc,vec3(.34,.18,.1),smoothstep(.42,.39,p.y));
+ vec3 hb=mix(vec3(.33,.22,.13),vec3(.66,.5,.32),mt);c=mix(c,hb,hen);hc=mix(hc,mix(hb,vec3(.5,.37,.24),.5),hen);
+ float hd=min(neck,head);c=mix(c,hc,smoothstep(w,-w,hd));c=mix(c,mix(vec3(.93,.74,.2),vec3(.78,.44,.16),hen),smoothstep(w,-w,bill)*step(0.,hd));
+ c=mix(c,vec3(.02),smoothstep(.028+w,.028-w,length(p-vec2(.61,.71))));
+ c*=mix(.62,1.12,smoothstep(0.,.5,p.y));return vec4(c,smoothstep(w,-w,min(min(body,hd),bill)));}
+void main(){vec4 d=vec4(0);float t=uT+uU.z*7.;
+ if(k.y>0.)d=dk(k);
+ else{vec2 p=vec2(k.x+sin(k.y*34.+t*2.6)*.035*(1.-k.y),-k.y*1.15);d=dk(p);d.rgb=mix(d.rgb,uHor,.25)*.7;d.a*=.5*smoothstep(-.8,0.,k.y);}
+ float r=length(vec2(k.x*.55+.12,k.y*3.2)),rp=smoothstep(.55,1.,sin(r*15.-t*2.4))*smoothstep(1.,.35,r)*smoothstep(.02,-.04,k.y)*.3;
+ vec3 l=mix(vec3(1.02),vec3(1.05,.8,.62),uS.z);d.rgb=mix(d.rgb*l,uHor,.07);
+ o=vec4(mix(vec3(1.),d.rgb,step(rp,d.a)),max(d.a,rp)*uP.w);}`);
 var land=P(`in vec2 a;out vec2 w;out float hh;void main(){float z=zAt(a.y);vec2 p=vec2(a.x*(.35+.65*abs(a.x))*(z*uA/F*1.15+.6),z);w=p;hh=snowH(p);gl_Position=proj(vec3(p.x,hill(p)+hh,z));}`,
 `in vec2 w;in float hh;${OUT}void main(){vec3 c=grass(w,.22,.5);
  float e=.06*(1.+w.y*.12);float dx=snowH(w+vec2(e,0))-snowH(w-vec2(e,0)),dz=snowH(w+vec2(0,e))-snowH(w-vec2(0,e));
@@ -230,6 +250,8 @@ var C=[[[.2,.52,.78],[.84,.93,.95],[1,.96,.80],[.55,.34,.1,1]],
 function lerp(a,b,t){return a.map(function(x,i){return x+(b[i]-x)*t})}
 function cl(x){return x<0?0:x>1?1:x}function sm(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x)}
 var dx=0,dy=0,last=0,res=small?1.5:1.5,slow=0,frames=0;
+// Ducks: x, distance down the water (0 far shore, 1 near), size, heading, hen. They leave in late fall.
+var WB=.13,DK=[[-.3,.78,1,1,0],[-.39,.86,.94,1,1],[-.17,.5,.8,-1,0],[-.09,.56,.76,-1,1],[-.45,.4,.7,1,1],[.15,.62,.84,-1,0]],away=0,home=1;
 // s: 0-1 spring, 1-2 summer, 2-3 fall, 3-4 winter
 function draw(s,now){
  var dt=Math.min((now-last)/1000,.05);last=now;
@@ -248,6 +270,13 @@ function draw(s,now){
  mir(-1);range();g.clear(g.DEPTH_BUFFER_BIT);
  g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false);use(water);g.bindVertexArray(vQ2);g.drawArrays(g.TRIANGLE_STRIP,0,4);g.disable(g.BLEND);g.depthMask(true);
  mir(1);range();
+ if(s>2.42)away+=dt;else if(away>0){away=0;home=0}
+ home=Math.min(1,home+dt*.8);var fly=[],T0=now/1000,ph=A<1;
+ var da=home*(1-b3);if(da>.01){u=use(duck);g.bindVertexArray(vQ);g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false);g.disable(g.DEPTH_TEST);
+  DK.forEach(function(d,n){var sz=(ph?.034:.05)*d[2],x=(ph?d[0]*1.7+.25:d[0])+.035*Math.sin(T0*.11+n*2.1),y=U.uShift-.02-d[1]*WB+.0022*Math.sin(T0*1.5+n*1.9),f=(away-n*.22)/2.6;
+   if(f<=0){g.uniform4f(u.uP,x,y,sz,da);g.uniform4f(u.uU,d[3],d[4],n*.37,0);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
+   else if(f<1)fly.push(x+f*(.25+f*1.1)*(ph?.9:.55),y+sz+f*(.45+.75*f),sz*2.1*(1+f*.35),n*.31)});
+  g.disable(g.BLEND);g.depthMask(true);g.enable(g.DEPTH_TEST)}
  use(land);g.bindVertexArray(vG);g.drawElements(g.TRIANGLES,gi.length,g.UNSIGNED_SHORT,0);
  u=use(pine);g.uniform1f(u.uFar,0);g.bindVertexArray(vN);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,nt.length);
  use(cabin);g.bindVertexArray(vQ);g.drawArrays(g.TRIANGLE_STRIP,0,4);
@@ -265,6 +294,7 @@ function draw(s,now){
   g.bindBuffer(g.ARRAY_BUFFER,vE.b);g.bufferSubData(g.ARRAY_BUFFER,0,new Float32Array([ex,ey,.11,.3,ex+.22,ey-.1,.065,.7]));g.drawArraysInstanced(g.TRIANGLE_STRIP,0,34,2)}
  if(S[2]>.01){var gx=((T*.035+.75)%1)*3-1.5,G=geese.slice();for(var n=0;n<G.length;n+=4){G[n]=gx-Math.abs(geese[n])*.9/Math.max(A,.7);G[n+1]=.34+geese[n]*.5+geese[n+1]+.01*Math.sin(T+n)}
   g.bindVertexArray(vW);g.uniform1f(u.uFl,0);g.uniform1f(u.uAl,S[2]);g.bindBuffer(g.ARRAY_BUFFER,vW.b);g.bufferSubData(g.ARRAY_BUFFER,0,G);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,34,11)}
+ if(fly.length){g.bindVertexArray(vW);g.uniform1f(u.uFl,0);g.uniform1f(u.uAl,1-b3);g.bindBuffer(g.ARRAY_BUFFER,vW.b);g.bufferSubData(g.ARRAY_BUFFER,0,new Float32Array(fly));g.drawArraysInstanced(g.TRIANGLE_STRIP,0,34,fly.length/4)}
  use(dust);g.bindVertexArray(vD);g.drawArrays(g.POINTS,0,nD);g.disable(g.BLEND);g.depthMask(true);
 }
 return {draw:draw};

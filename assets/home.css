@@ -1,4 +1,4 @@
-/* Homepage only. Other pages still use their own inline styles. */
+/* Shared by every page. Inner pages add pages.css. */
 :root{--ink:#0B120C;--ink2:#121B13;--paper:#F6F6F1;--line:rgba(11,18,12,.14);--mut:#566057;--lime:#B9F24A;--green:#2F7A12;--pad:clamp(20px,4.4vw,72px);--hh:68px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hh) - 8px)}
@@ -34,7 +34,7 @@ header .btn{min-height:42px;padding:0 20px}
 .hero p{font-size:clamp(1.08rem,1.4vw,1.32rem);line-height:1.42;max-width:23em}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
-.year{position:relative;height:340vh;background:var(--ink);color:#fff}
+.year{position:relative;height:410vh;background:var(--ink);color:#fff}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 48% 50% at 13% 34%,rgba(4,20,26,.55),rgba(4,20,26,.34) 50%,rgba(4,20,26,0)),linear-gradient(180deg,rgba(6,24,32,.14),rgba(6,24,32,.03) 45%,rgba(11,18,12,0) 60%,rgba(11,18,12,0) 78%,rgba(11,18,12,.62))}.flat .stage:after{display:none}
 .beat{position:absolute;z-index:3;left:var(--pad);top:calc(var(--hh) + clamp(18px,4.5vh,52px));max-width:min(980px,calc(100% - 2*var(--pad)));visibility:hidden}
@@ -83,8 +83,6 @@ header .btn{min-height:42px;padding:0 20px}
 
 .area{background:var(--lime)}
 .area .names{display:flex;flex-wrap:wrap;gap:.06em .5em;margin-top:clamp(28px,4vw,52px);font-size:clamp(2rem,5.4vw,5rem);font-weight:600;letter-spacing:-.05em;line-height:1.08}
-.area .names a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 94%/0 4px no-repeat;transition:background-size .45s var(--ease)}
-.area .names a:hover{background-size:100% 4px}
 .area p{margin-top:32px;font-size:1.1rem}
 
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-weight:500;font-size:1.18rem;letter-spacing:-.02em}
@@ -115,7 +113,7 @@ footer nav{columns:2;column-gap:56px}footer nav a{display:block}
  .hero .in{grid-template-columns:1fr;padding-bottom:40px}
  .hero h1{font-size:clamp(3.2rem,17.5vw,8rem)}
  .hero picture img{object-position:72% 50%}
- .year{height:330vh}.stage:after{background:linear-gradient(180deg,rgba(4,20,26,.5),rgba(4,20,26,.42) 40%,rgba(4,20,26,0) 62%,rgba(11,18,12,0) 78%,rgba(11,18,12,.62))}
+ .year{height:400vh}.stage:after{background:linear-gradient(180deg,rgba(4,20,26,.5),rgba(4,20,26,.42) 40%,rgba(4,20,26,0) 62%,rgba(11,18,12,0) 78%,rgba(11,18,12,.62))}
  .beat h3{font-size:clamp(4.4rem,23vw,9rem)}.beat p{margin-top:16px}.scrub{bottom:22px;gap:6px}.scrub button{font-size:.86rem}
  .svc li a{grid-template-columns:1fr auto;gap:6px 16px}.svc li span{grid-column:1;grid-row:2}.svc svg{grid-row:1/3;grid-column:2}
  .crew,.how{grid-template-columns:1fr}.crew .cp{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
