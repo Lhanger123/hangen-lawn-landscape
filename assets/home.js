@@ -8,7 +8,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
 
 // service list: photo follows the pointer
 var fl=$('.float'),imgs=fl?[].slice.call(fl.children):[];
-$$('.svc li a').forEach(function(a,i){
+$$('.svc li a:not([href*="#"])').forEach(function(a,i){ // jobs without a photo have a # link
   a.addEventListener('pointerenter',function(){var m=imgs[i];if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src}imgs.forEach(function(x,j){x.classList.toggle('on',j===i)});fl.classList.add('on')});
   a.addEventListener('pointerleave',function(){fl.classList.remove('on')});
   a.addEventListener('pointermove',function(e){fl.style.transform='translate('+Math.min(e.clientX+28,innerWidth-320)+'px,'+Math.min(Math.max(e.clientY-112,80),innerHeight-240)+'px)'});
